@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ගෘහ සේවිකා සේවා - මුල් පිටුව</title>
+    <style>
+        /* මූලික සැකසුම් */
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+        }
+
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background: #f0f2f5; 
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* --- Header & Logo Section --- */
+        header {
+            position: absolute;
+            top: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            z-index: 1000;
+            background: rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(5px);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-img {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid white;
+            background-color: white;
+        }
+
+        .logo-text {
+            color: white;
+            font-size: 22px;
+            font-weight: bold;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.5);
+        }
+
+        /* Navigation Bar */
+        nav { 
+            display: flex;
+            gap: 20px;
+        }
+
+        nav a { 
+            color: white; 
+            text-decoration: none; 
+            font-weight: 600; 
+            font-size: 15px;
+            transition: 0.3s;
+            text-transform: uppercase;
+        }
+
+        nav a:hover { 
+            color: #ff4757; 
+        }
+
+        /* Hero Section */
+        .hero-section {
+            height: 100vh;
+            width: 100%;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                        url('n.png'); /* ඔබේ රූපය මෙතැනට */
+            background-size: cover; 
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 0 20px;
+        }
+
+        .hero-section h1 {
+            font-size: clamp(1.8rem, 6vw, 3.5rem);
+            margin-bottom: 20px;
+            text-shadow: 2px 4px 10px rgba(0,0,0,0.7);
+            max-width: 900px;
+        }
+
+        .hero-section p {
+            font-size: clamp(1rem, 3vw, 1.2rem);
+            max-width: 700px;
+            margin-bottom: 40px;
+            line-height: 1.6;
+            opacity: 0.9;
+        }
+
+        /* Button Container */
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn { 
+            padding: 14px 30px; 
+            text-decoration: none; 
+            border-radius: 50px; 
+            font-weight: bold;
+            font-size: 16px;
+            transition: 0.4s;
+            text-align: center;
+            min-width: 200px;
+        }
+
+        .btn-primary {
+            background: #ff4757; 
+            color: white; 
+            box-shadow: 0 5px 15px rgba(255, 71, 87, 0.4);
+        }
+
+        .btn-primary:hover { 
+            background: #e84118;
+            transform: translateY(-3px);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid white;
+            backdrop-filter: blur(5px);
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: #333;
+            transform: translateY(-3px);
+        }
+
+        /* Features Section */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            max-width: 1100px;
+            margin: -60px auto 50px;
+            padding: 0 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 35px 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-card h3 { 
+            color: #ff4757; 
+            margin-bottom: 15px; 
+            font-size: 1.4rem;
+        }
+
+        .feature-card p { 
+            color: #666; 
+            font-size: 15px; 
+            line-height: 1.5;
+        }
+
+        /* Mobile Menu Toggle (Hamburger) */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+
+        .menu-toggle span {
+            width: 28px;
+            height: 3px;
+            background: white;
+            border-radius: 2px;
+        }
+
+        /* --- Media Queries (Mobile Responsive) --- */
+        @media (max-width: 992px) {
+            header { padding: 15px 5%; }
+            nav { display: none; } /* Mobile වලදී navigation එක සඟවයි (JS හරහා පෙන්විය හැක) */
+            
+            /* සරල බව සඳහා mobile වලදී nav එක පේළියට පහළින් පෙන්වමු */
+            .mobile-nav-visible nav {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background: rgba(0,0,0,0.9);
+                padding: 20px;
+                text-align: center;
+            }
+
+            .menu-toggle { display: flex; }
+        }
+
+        @media (max-width: 600px) {
+            .hero-section {
+                padding-top: 80px;
+            }
+            .features {
+                margin-top: 30px;
+            }
+            .btn {
+                width: 100%; /* බොත්තම් සම්පූර්ණ පළලට ගනී */
+            }
+            .logo-text { font-size: 18px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo-container">
+        <img src="p.png" alt="Logo" class="logo-img">
+        <span class="logo-text">Gedraweda.lk</span>
+    </div>
+
+    <div class="menu-toggle" onclick="toggleMenu()">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+    <nav id="navbar">
+        <a href="index.html">මුල් පිටුව</a>
+        <a href="services.html">සේවාවන්</a>
+        <a href="new.html">සේවිකාවන්</a>
+        <a href="register.html">ලියාපදිංචිය</a>
+        <a href="contact.html">සබඳතා</a>
+    </nav>
+</header>
+
+<div class="hero-section">
+    <h1>විශ්වාසවන්ත ගෘහ සේවිකා සේවය</h1>
+    <p>අපගේ පළපුරුදු සහ දක්ෂ සේවිකාවන් සමගින් ඔබේ නිවසේ කටයුතු වඩාත් පහසු සහ සුරක්ෂිත කරගන්න.</p>
+    
+    <div class="hero-buttons">
+        <a href="new.html" class="btn btn-primary">සේවිකාවන් තෝරාගන්න</a>
+        <a href="register.html" class="btn btn-secondary">දැන්ම ලියාපදිංචි වන්න</a>
+    </div>
+</div>
+
+<div class="features">
+    <div class="feature-card">
+        <h3>විශ්වාසය</h3>
+        <p>සියලුම සේවිකාවන්ගේ පසුබිම පරීක්ෂා කර සහතික කර ඇත.</p>
+    </div>
+    <div class="feature-card">
+        <h3>පළපුරුද්ද</h3>
+        <p>වසර ගණනාවක ක්ෂේත්‍රයේ අත්දැකීම් සහිත දක්ෂ සේවිකාවන්.</p>
+    </div>
+    <div class="feature-card">
+        <h3>සුරක්ෂිත බව</h3>
+        <p>අපගේ ආයතනික වගකීම සහ පූර්ණ අධීක්ෂණය යටතේ සේවාව.</p>
+    </div>
+</div>
+
+<script>
+    function toggleMenu() {
+        document.body.classList.toggle('mobile-nav-visible');
+    }
+</script>
+
+</body>
+</html>

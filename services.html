@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>අපගේ සේවාවන් - Gedraweda.lk</title>
+    <style>
+        /* මූලික සැකසුම් */
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+        }
+
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background-color: #f8f9fa;
+            color: #333;
+            padding-bottom: 50px;
+            line-height: 1.6;
+        }
+
+        /* Header කොටස */
+        header {
+            background: #222;
+            color: white;
+            padding: 80px 20px 100px;
+            text-align: center;
+            border-bottom: 5px solid #ff4757;
+            position: relative;
+        }
+
+        header h1 { 
+            font-size: clamp(1.8rem, 5vw, 2.8rem); 
+            margin-bottom: 10px; 
+        }
+
+        header p {
+            font-size: clamp(0.9rem, 3vw, 1.1rem);
+            opacity: 0.8;
+        }
+
+        /* ආපසු යන බොත්තම */
+        .back-btn { 
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(255, 255, 255, 0.15); 
+            color: white; 
+            padding: 10px 18px; 
+            text-decoration: none; 
+            border-radius: 50px; 
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.3s;
+            backdrop-filter: blur(5px);
+        }
+
+        .back-btn:hover { 
+            background: #ff4757; 
+            transform: translateX(-3px);
+        }
+
+        /* සේවා කාඩ්පත් පෙළගැස්ම */
+        .services-container {
+            max-width: 1200px;
+            margin: -50px auto 0;
+            display: grid;
+            /* Mobile වලදී 1ක්, Tablet වලදී 2ක්, Desktop වලදී 3ක් හෝ 4ක් */
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            padding: 0 20px;
+        }
+
+        .service-card {
+            background: white;
+            padding: 40px 25px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            transition: 0.4s;
+            border-bottom: 4px solid transparent;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-bottom: 4px solid #ff4757;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+        }
+
+        /* සේවා නිරූපිත අයිකන */
+        .icon-circle {
+            width: 80px;
+            height: 80px;
+            background: #fff5f6;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            margin-bottom: 25px;
+            transition: 0.3s;
+        }
+
+        .service-card:hover .icon-circle {
+            background: #ff4757;
+            transform: rotateY(180deg);
+        }
+
+        .service-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: #222;
+        }
+
+        .service-card p {
+            color: #666;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        /* Call to Action Button */
+        .cta-box {
+            text-align: center;
+            margin-top: 60px;
+            padding: 0 20px;
+        }
+
+        .btn-order {
+            background: #ff4757;
+            color: white;
+            padding: 16px 40px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 18px;
+            transition: 0.4s;
+            display: inline-block;
+            box-shadow: 0 8px 20px rgba(255, 71, 87, 0.3);
+        }
+
+        .btn-order:hover {
+            background: #222;
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        /* --- Mobile View Adjustments --- */
+        @media (max-width: 600px) {
+            header {
+                padding: 100px 15px 80px;
+            }
+            .services-container {
+                margin-top: -30px;
+                gap: 20px;
+            }
+            .service-card {
+                padding: 30px 20px;
+            }
+            .btn-order {
+                width: 100%; /* Mobile වලදී button එක පළලට පෙනේ */
+                max-width: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="index.html" class="back-btn">🏠 මුල් පිටුව</a>
+        <h1>අපගේ සේවාවන්</h1>
+        <p>ඔබේ අවශ්‍යතාවයට ගැලපෙන හොඳම සේවාව අපෙන් තෝරාගන්න</p>
+    </header>
+
+    <div class="services-container">
+        <div class="service-card">
+            <div class="icon-circle">🏠</div>
+            <h3>නිවාස පිරිසිදු කිරීම</h3>
+            <p>දෛනික හෝ සතිපතා පදනම මත ඔබේ නිවස ඉතා පිරිසිදුව සහ පිළිවෙලට තබා ගැනීමට අපේ සේවිකාවන් උදවු වේ.</p>
+        </div>
+
+        <div class="service-card">
+            <div class="icon-circle">👶</div>
+            <h3>ළමා සුරැකුම්</h3>
+            <p>ඔබ කාර්යබහුල වේලාවන්හිදී ඔබේ දරුවා ඉතා ආදරයෙන් සහ ආරක්ෂිතව රැකබලා ගැනීමට පළපුරුදු සේවිකාවන්.</p>
+        </div>
+
+        <div class="service-card">
+            <div class="icon-circle">👵</div>
+            <h3>වැඩිහිටි සත්කාර</h3>
+            <p>වැඩිහිටි මාපියන්ගේ එදිනෙදා අවශ්‍යතා සහ සෞඛ්‍ය කටයුතු පිළිබඳ සොයා බැලීමට විශේෂ පුහුණුව ලත් සේවිකාවන්.</p>
+        </div>
+
+        <div class="service-card">
+            <div class="icon-circle">🍲</div>
+            <h3>ඉවුම් පිහුම්</h3>
+            <p>පෝෂ්‍යදායී සහ රසවත් දේශීය ආහාර වර්ග සකස් කර ගැනීමට දක්ෂ සේවිකාවන් ලබාගත හැක.</p>
+        </div>
+    </div>
+
+    <div class="cta-box">
+        <p style="margin-bottom: 25px; font-weight: 600; color: #444;">ඔබට අවශ්‍ය සේවිකාව දැන්ම වෙන් කරවා ගන්න.</p>
+        <a href="new.html" class="btn-order">සේවිකාවන් බලන්න</a>
+    </div>
+
+</body>
+</html>

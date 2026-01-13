@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>සේවිකාවන් තෝරාගන්න - gedraweda.lk</title>
+    <style>
+        /* මූලික සැකසුම් */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: #f0f0f0;
+            height: 500vh; /* Scroll කිරීමට අවශ්‍ය උස */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Navigation Bar */
+        .top-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo-img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #333;
+        }
+
+        .logo-text {
+            font-weight: bold;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            color: #333;
+            text-transform: lowercase;
+        }
+
+        .menu {
+            display: flex;
+            gap: 10px;
+        }
+
+        .top-nav a {
+            text-decoration: none;
+            color: #333;
+            font-weight: bold;
+            font-size: 12px;
+            transition: 0.3s;
+        }
+
+        .top-nav a:hover { color: #ff4757; }
+
+        .back-home {
+            background: #333;
+            color: white !important;
+            padding: 6px 12px;
+            border-radius: 5px;
+        }
+
+        /* Catalog Section */
+        .container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            perspective: 1500px;
+            background: radial-gradient(circle, #ffffff 0%, #dcdcdc 100%);
+            overflow: hidden;
+        }
+
+        .book-row {
+            display: flex;
+            gap: 80px; /* Reduced gap for mobile */
+            transform-style: preserve-3d;
+            padding-left: 50vw; 
+            transition: transform 0.1s ease-out;
+            will-change: transform;
+        }
+
+        /* Book Box Styling */
+        .book {
+            width: 260px; /* Smaller for mobile default */
+            height: 380px;
+            position: relative;
+            transform-style: preserve-3d;
+            cursor: pointer;
+            transform: rotateY(-35deg) translateZ(-100px); 
+            transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1), opacity 0.6s;
+            opacity: 0.4;
+        }
+
+        @media (min-width: 768px) {
+            .book {
+                width: 320px;
+                height: 460px;
+                transform: rotateY(-45deg) translateZ(-200px);
+            }
+            .book-row { gap: 150px; }
+            .logo-text { font-size: 0.9rem; }
+            .top-nav a { font-size: 14px; margin-left: 20px; }
+        }
+
+        .book.active {
+            opacity: 1;
+            transform: rotateY(0deg) translateZ(50px) scale(1.1);
+        }
+
+        .cover, .page {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 5px 15px 15px 5px;
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .cover {
+            background: white;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 15px;
+            box-shadow: 10px 10px 30px rgba(0,0,0,0.15);
+            transform-origin: left;
+            backface-visibility: hidden;
+            border: 1px solid #ddd;
+        }
+
+        .cover img {
+            width: 100%;
+            height: 65%;
+            object-fit: cover;
+            border-radius: 5px;
+            margin-bottom: 15px;
+        }
+
+        .cover h2 {
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            color: #555;
+            text-align: center;
+            line-height: 1.3;
+        }
+
+        .page {
+            background: #fff;
+            z-index: 5;
+            padding: 25px;
+            box-shadow: inset 10px 0 30px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            border: 1px solid #eee;
+        }
+
+        .book.open .cover {
+            transform: rotateY(-150deg);
+        }
+
+        /* Content inside */
+        .content h3 { font-size: 1.1rem; color: #111; margin-bottom: 8px; }
+        .content p { font-size: 0.8rem; color: #666; margin-bottom: 12px; line-height: 1.4; }
+
+        .price { 
+            font-size: 1.5rem; 
+            font-weight: bold; 
+            color: #c0392b; 
+            margin: 10px 0; 
+        }
+
+        .buy-btn {
+            background: #222;
+            color: white;
+            border: none;
+            padding: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: 0.3s;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+
+        .buy-btn:hover { background: #ff4757; }
+
+        .scroll-msg {
+            position: fixed;
+            bottom: 20px;
+            font-size: 9px;
+            letter-spacing: 3px;
+            color: #888;
+            text-transform: uppercase;
+            width: 100%;
+            text-align: center;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-nav">
+        <div class="logo-container">
+            <img src="p.png" alt="Logo" class="logo-img">
+            <div class="logo-text">gedraweda.lk</div>
+        </div>
+        
+        <div class="menu">
+            <a href="index.html" class="back-home">🏠</a>
+            <a href="register.html">Reg</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="book-row" id="row">
+            </div>
+        <div class="scroll-msg">⬇ Scroll to View Catalog ⬇</div>
+    </div>
+
+    <script>
+        const row = document.getElementById('row');
+
+        function loadCatalog() {
+            // LocalStorage දත්ත ලබා ගැනීම
+            let members = JSON.parse(localStorage.getItem('members')) || [];
+            
+            const defaultList = [
+                { img: 'aa.jpg', title: 'සේවිකා ලැයිස්තුව 01', cat: 'පුහුණු සේවිකාවන්', desc: 'වසර 5ක පළපුරුද්ද සහිත ඉවුම් පිහුම් දන්නා සේවිකාවන්.', price: 'RS 2000' },
+                { img: 'bb.jpg', title: 'සේවිකා ලැයිස්තුව 02', cat: 'ළමා සුරැකුම්', desc: 'කුඩා දරුවන් රැකබලා ගැනීමට විශේෂ පුහුණුව ලැබූ අය.', price: 'RS 1000' },
+                { img: 'cc.jpeg', title: 'සේවිකා ලැයිස්තුව 03', cat: 'වැඩිහිටි සත්කාර', desc: 'වැඩිහිටියන් රැකබලා ගැනීම සඳහා කැපවූ සේවිකාවන්.', price: 'RS 1500' }
+            ];
+
+            const finalDisplayList = [...defaultList, ...members];
+            row.innerHTML = '';
+
+            finalDisplayList.forEach(item => {
+                const bookDiv = `
+                    <div class="book" onclick="openMe(this)">
+                        <div class="cover">
+                            <img src="${item.img}" alt="Member Photo">
+                            <h2>${item.title}</h2>
+                        </div>
+                        <div class="page">
+                            <div class="content">
+                                <h3>${item.cat}</h3>
+                                <p>${item.desc}</p>
+                                <div class="price">${item.price}</div>
+                                <button class="buy-btn">තෝරාගන්න</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                row.innerHTML += bookDiv;
+            });
+        }
+
+        window.addEventListener('scroll', () => {
+            const scrolled = window.scrollY;
+            row.style.transform = `translateX(-${scrolled}px)`;
+
+            const books = document.querySelectorAll('.book');
+            const centerX = window.innerWidth / 2;
+            
+            // Mobile වලදී හඳුනාගැනීමේ දුර (Threshold) වෙනස් කිරීම
+            const threshold = window.innerWidth < 768 ? 150 : 250;
+
+            books.forEach(book => {
+                const rect = book.getBoundingClientRect();
+                const bookCenter = rect.left + rect.width / 2;
+                
+                if (Math.abs(centerX - bookCenter) < threshold) {
+                    book.classList.add('active');
+                } else {
+                    book.classList.remove('active');
+                    book.classList.remove('open');
+                }
+            });
+        });
+
+        function openMe(el) {
+            // Active පොත පමණක් විවෘත කිරීමට ඉඩ දීම
+            if(el.classList.contains('active')) {
+                el.classList.toggle('open');
+            } else {
+                // Active නැති එකක් ක්ලික් කළොත් එය මැදට ගෙන ඒම (Scroll)
+                const index = Array.from(el.parentNode.children).indexOf(el);
+                const gap = window.innerWidth < 768 ? 80 : 150;
+                const bookWidth = window.innerWidth < 768 ? 260 : 320;
+                const scrollTarget = index * (bookWidth + gap);
+                window.scrollTo({ top: scrollTarget, behavior: 'smooth' });
+            }
+        }
+
+        // Initialize
+        loadCatalog();
+        // ආරම්භයේදීම scroll එකක් trigger කිරීම
+        setTimeout(() => window.dispatchEvent(new Event('scroll')), 100);
+    </script>
+</body>
+</html>
